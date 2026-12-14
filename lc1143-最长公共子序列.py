@@ -1,7 +1,8 @@
 class Solution:
-    #难点：子序列的保序性以及公共子序列的表示方法很重要
-    #思路：利用for循环进行遍历，保证保序性；再用if的条件判定来表示公共子序列
-    #复杂度：时间复杂度o(mn),空间复杂度o(n)
+    #难点：dp[i][j] 定义为 text1 前 i 个字符与 text2 前 j 个字符的 LCS 长度；
+    #      末尾字符相等时必能同时用上 → dp[i-1][j-1]+1；不等时只能舍弃一方 → max(上, 左)
+    #思路：双重 for 让 i、j 从小到大，保证每个状态依赖的左上/上/左都已算好
+    #复杂度：时间复杂度 O(mn)，空间复杂度 O(mn)（完整二维表 dp[m+1][n+1]；压一维可降到 O(n)）
     def longestCommonSubsequence(self, text1: str, text2: str) -> int:
         m, n = len(text1), len(text2)
         dp = [[0] * (n + 1)for _ in range(m + 1)]

@@ -1,13 +1,15 @@
 class Solution:
-    #难点：如何在替换，删除，插入中选择，边界条件如何确立。以及看起来是一维的问题，结果是二维处理
-    #思路：删除和插入的边界条件是谁更长，而替换是恰好相等；不满足上述条件再用min来取值
-    #复杂度：时间复杂度O(nm),空间复杂度O(nm)
+    #难点：编辑距离的三种操作对应二维表三个前驱——删 dp[i-1][j]、插 dp[i][j-1]、换 dp[i-1][j-1]；
+    #      边界是两个串为空时只能全删/全插，必须显式初始化第 0 行和第 0 列
+    #思路：末尾字符相等时无需操作继承 dp[i-1][j-1]；不等时三种操作各 +1 取 min
+    #复杂度：时间复杂度 O(mn)，空间复杂度 O(mn)（完整二维表；可压一维但要 prev 保存左上角）
     def minDistance(self, word1: str, word2: str) -> int:
-        dp = [[0] * (n + 1)for _ in range(m + 1)]
+        m, n = len(word1), len(word2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
         for i in range(m + 1):
-            dp[i][0] = i
+            dp[i][0] = i          # word2 为空：word1 前 i 个字符全删
         for j in range(n + 1):
-            dp[j][0] = j
+            dp[0][j] = j          # word1 为空：word2 前 j 个字符全插
         for i in range(1, m + 1):
             for j in range(1, n + 1):
                 if word1[i - 1] == word2[j - 1]:

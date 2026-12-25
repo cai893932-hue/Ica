@@ -78,6 +78,7 @@ Git 和 GitHub 网页**默认不追踪文件重命名**：某个文件被改名�
 | 53 | 12-21 | 543 | 二叉树的直径 | 后序递归：分别求左右单边高度，left+right 更新全局直径，只返回 1+max(left,right) | O(n) / O(h) |
 | 55 | 12-23 | 687 | 最长同值路径 | 后序遍历：只在与 node 同值时把子树单边长度 +1，left_arrow+right_arrow 更新全局最优，只返回 max(left_arrow,right_arrow) | O(n) / O(h) |
 | 56 | 12-24 | 437 | 路径总和 III | 前缀和 DFS：prefix_count[0]=1 作基准，先查 cur-targetSum 计数再记入 cur，回溯时 -=1 撤销，防左子树残留前缀和被右子树误计 | O(n) / O(h) |
+| 57 | 12-25 | 560 | 和为 K 的子数组 | 前缀和哈希表：S[i]-S[j]=k 则以 i 结尾的个数 = 此前 S[i]-k 的次数；prefix_count[0]=1 覆盖从 0 开始的子数组，连续区间只累加不撤销 | O(n) / O(n) |
 
 ## 约定
 

@@ -1,15 +1,17 @@
 class Solution:
-    # 难点：数组初始化为{0,-1},只记首次出现的下标，不覆盖
-    # 思路：利用if条件判定,取得首次下标，并达到不覆盖的效果
-    # 复杂度：时间复杂度O(n),空间复杂度O(n)
-    def maxSubArraylen(self, nums: list[int], k: int) -> int:
-        pre_sum = {0: -1}
+    # 难点：1) 空前缀和 0 必须记在下标 -1，才能统计从 nums[0] 开始的子数组；
+    #       2) 同一前缀和只保留最早下标，若覆盖，后续本可更长的区间就会变短。
+    # 思路：S[i]-S[j]=k，故查 curr_sum-k 的最早下标 j，用 i-j 更新答案；
+    #       必须先查询、后登记 curr_sum，且仅当它未出现时才记入 i，保证绝不覆盖。
+    # 复杂度：时间 O(n)，每个元素只查询/登记一次；空间 O(n)，最多存 n+1 个前缀和。
+    def maxSubArrayLen(self, nums: list[int], k: int) -> int:
+        first_index = {0: -1}
         curr_sum = 0
         max_len = 0
         for i, num in enumerate(nums):
             curr_sum += num
-            if curr_sum - k in pre_sum:
-                max_len = max(max_len, i - pre_sum[curr_sum - k])
-            if curr_sum not in pre_sum:
-                pre_sum[curr_sum] = i
+            if curr_sum - k in first_index:
+                max_len = max(max_len, i - first_index[curr_sum - k])
+            if curr_sum not in first_index:
+                first_index[curr_sum] = i
         return max_len

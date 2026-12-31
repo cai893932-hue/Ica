@@ -1,7 +1,11 @@
+from typing import List
+
+
 class Solution:
-    # 难点：下标不同，可认为是不同元素，因此需要记下标
-    # 思路：观察到n<=16,直接dfs枚举
-    # 复杂度：时间复杂度O(2^n),空间复杂度O(n)
+    # 难点：下标不同即不同元素（相同数值也要分别计数）；按位或单调，最大或就是全集的 max_or，无需搜索
+    # 思路：n<=16，DFS 逐下标做「不选 / 选」二分支（等价于 bitmask 枚举 0..(1<<n)-1），
+    #       沿路径用 |= 累积 current_or，到叶节点若等于 max_or 则计数 +1
+    # 复杂度：时间复杂度 O(2^n)（决策树 O(2^(n+1)) 个节点，每节点 O(1)），空间复杂度 O(n)（递归栈）
     def countMaxOrSubsets(self, nums: List[int]) -> int:
         max_or = 0
         for num in nums:
